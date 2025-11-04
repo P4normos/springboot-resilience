@@ -14,9 +14,9 @@ resilience4j:
   ratelimiter:
     instances:
       rateLimiterApi:
-        limit-for-period: 10       # her periyotta en fazla 5 ça?r?
-        limit-refresh-period: 10s # her 10 saniyede sayaç s?f?rlan?r
-        timeout-duration: 0       # slot bo?almas? beklenmez (an?nda reddedilir)
+        limit-for-period: 10
+        limit-refresh-period: 10s
+        timeout-duration: 0
   circuitbreaker:
     instances:
       circuitBreakerApi:

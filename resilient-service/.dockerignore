@@ -1,0 +1,8 @@
+.git
+.gitignore
+build/
+.mvn/
+.gradle/
+.idea/,
+*.iml,
+.vscode/
