@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: resilient-service
+
+resilience4j:
+  retry:
+    instances:
+      retryApi:
+        max-attempts: 5
+        wait-duration: 200ms
+        enable-exponential-backoff: true
+        exponential-backoff-multiplier: 2
+        max-wait-duration: 10s
+  ratelimiter:
+    instances:
+      rateLimiterApi:
+        limit-for-period: 10       # her periyotta en fazla 5 ça?r?
+        limit-refresh-period: 10s # her 10 saniyede sayaç s?f?rlan?r
+        timeout-duration: 0       # slot bo?almas? beklenmez (an?nda reddedilir)
+  circuitbreaker:
+    instances:
+      circuitBreakerApi:
+        registerHealthIndicator: true
+        slidingWindowSize: 5
+        minimumNumberOfCalls: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 3
+        eventConsumerBufferSize: 10
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
